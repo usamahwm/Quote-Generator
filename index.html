@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflections: Quotes for Growth & Wisdom</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332565a'/%3E%3Ctext x='32' y='46' font-size='32' text-anchor='middle' fill='%23fbbf24' font-family='serif' font-weight='bold'%3E%E2%80%9C%3C/text%3E%3C/svg%3E">
+
+    <style>
+/* Inlined from html/main.css */
+body {
+    background: #18181b;
+    color: #f4f4f5;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    background: #23232a;
+    padding: 2.5rem 2rem;
+    border-radius: 18px;
+    box-shadow: 0 6px 32px rgba(0,0,0,0.25);
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    transition: box-shadow 0.2s;
+}
+
+h1 {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#generate-button, #next-quote {
+    background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%);
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    margin: 2rem auto 0 auto;
+    display: block;
+    box-shadow: 0 2px 8px rgba(99,102,241,0.12);
+    font-weight: 600;
+}
+
+#generate-button:hover, #next-quote:hover {
+    background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 16px rgba(99,102,241,0.18);
+}
+
+#quote-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.quote-meta {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.quote-text {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    color: #e0e7ff;
+    font-style: italic;
+    min-height: 60px;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 2px #18181b;
+}
+
+.quote-character {
+    color: #a5b4fc;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.quote-source {
+    color: #71717a;
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+}
+
+.fade-in {
+    animation: fadeIn 0.4s;
+}
+.fade-out {
+    animation: fadeOut 0.35s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98);} 
+    to { opacity: 1; transform: scale(1);} 
+}
+@keyframes fadeOut {
+    from { opacity: 1; transform: scale(1);} 
+    to { opacity: 0; transform: scale(1.02);} 
+}
+
+.crumple-out {
+    animation: crumpleOut 0.5s forwards;
+}
+.crumple-in {
+    animation: crumpleIn 0.5s;
+}
+
+@keyframes crumpleOut {
+    0% {
+        opacity: 1;
+        filter: none;
+        transform: scale(1) rotate(0deg);
+    }
+    40% {
+        filter: blur(1px) brightness(0.8) grayscale(0.5);
+        transform: scale(0.85) rotate(-8deg) skew(-3deg, 2deg);
+    }
+    70% {
+        filter: blur(2px) brightness(0.6) grayscale(0.8);
+        transform: scale(0.7) rotate(12deg) skew(6deg, -4deg);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(8px) brightness(0.3) grayscale(1);
+        transform: scale(0.3) rotate(25deg) translateY(-120px) translateX(80px) skew(-10deg, 8deg);
+    }
+}
+
+@keyframes crumpleIn {
+    0% {
+        opacity: 0;
+        filter: blur(8px) brightness(0.3) grayscale(1);
+        transform: scale(0.3) rotate(-25deg) translateY(120px) translateX(-80px) skew(10deg, -8deg);
+    }
+    60% {
+        filter: blur(2px) brightness(0.7) grayscale(0.7);
+        transform: scale(0.7) rotate(-12deg) skew(-6deg, 4deg);
+    }
+    80% {
+        filter: blur(1px) brightness(0.9) grayscale(0.3);
+        transform: scale(0.9) rotate(8deg) skew(3deg, -2deg);
+    }
+    100% {
+        opacity: 1;
+        filter: none;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 1.2rem 0.5rem;
+        max-width: 98vw;
+    }
+    .quote-text {
+        font-size: 1.05rem;
+    }
+    #generate-button, #next-quote {
+        width: 90vw;
+        font-size: 1rem;
+        padding: 0.8rem 2rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Reflections: Quotes for Growth & Wisdom</h1>
+        <button id="generate-button">Generate Quotes</button>
+        <div id="quotes-container"></div>
+    </div>
+
+    <script>
+/* Inlined from html/app.js */
+const quotes = [
+    // Business
+    {
+        text: `"Success is not the key to happiness. Happiness is the key to success. If you love what you are doing, you will be successful."`,
+        character: "Albert Schweitzer",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"Opportunities don't happen. You create them."`,
+        character: "Chris Grosser",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"Don't be afraid to give up the good to go for the great."`,
+        character: "John D. Rockefeller",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"The way to get started is to quit talking and begin doing."`,
+        character: "Walt Disney",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"Success usually comes to those who are too busy to be looking for it."`,
+        character: "Henry David Thoreau",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"If you really look closely, most overnight successes took a long time."`,
+        character: "Steve Jobs",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"Don’t let yesterday take up too much of today."`,
+        character: "Will Rogers",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"The only place where success comes before work is in the dictionary."`,
+        character: "Vidal Sassoon",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"If you are not willing to risk the usual, you will have to settle for the ordinary."`,
+        character: "Jim Rohn",
+        source: "Business Wisdom"
+    },
+    {
+        text: `"I find that the harder I work, the more luck I seem to have."`,
+        character: "Thomas Jefferson",
+        source: "Business Wisdom"
+    },
+
+    // Philosophy
+    {
+        text: `"The unexamined life is not worth living."`,
+        character: "Socrates",
+        source: "Philosophy"
+    },
+    {
+        text: `"He who thinks great thoughts, often makes great errors."`,
+        character: "Martin Heidegger",
+        source: "Philosophy"
+    },
+    {
+        text: `"Happiness is not an ideal of reason but of imagination."`,
+        character: "Immanuel Kant",
+        source: "Philosophy"
+    },
+    {
+        text: `"Man is condemned to be free."`,
+        character: "Jean-Paul Sartre",
+        source: "Philosophy"
+    },
+    {
+        text: `"The only thing I know is that I know nothing."`,
+        character: "Socrates",
+        source: "Philosophy"
+    },
+    {
+        text: `"To live is the rarest thing in the world. Most people exist, that is all."`,
+        character: "Oscar Wilde",
+        source: "Philosophy"
+    },
+    {
+        text: `"The mind is everything. What you think you become."`,
+        character: "Buddha",
+        source: "Philosophy"
+    },
+    {
+        text: `"We are what we repeatedly do. Excellence, then, is not an act, but a habit."`,
+        character: "Aristotle",
+        source: "Philosophy"
+    },
+    {
+        text: `"He who has a why to live can bear almost any how."`,
+        character: "Friedrich Nietzsche",
+        source: "Philosophy"
+    },
+    {
+        text: `"The only true wisdom is in knowing you know nothing."`,
+        character: "Socrates",
+        source: "Philosophy"
+    },
+
+    // Personal Growth
+    {
+        text: `"The only journey is the journey within."`,
+        character: "Rainer Maria Rilke",
+        source: "Personal Growth"
+    },
+    {
+        text: `"What lies behind us and what lies before us are tiny matters compared to what lies within us."`,
+        character: "Ralph Waldo Emerson",
+        source: "Personal Growth"
+    },
+    {
+        text: `"We can’t become what we need to be by remaining what we are."`,
+        character: "Oprah Winfrey",
+        source: "Personal Growth"
+    },
+    {
+        text: `"Growth is the only evidence of life."`,
+        character: "John Henry Newman",
+        source: "Personal Growth"
+    },
+    {
+        text: `"You must do the thing you think you cannot do."`,
+        character: "Eleanor Roosevelt",
+        source: "Personal Growth"
+    },
+    {
+        text: `"The best way to predict your future is to create it."`,
+        character: "Abraham Lincoln",
+        source: "Personal Growth"
+    },
+    {
+        text: `"Don’t go through life, grow through life."`,
+        character: "Eric Butterworth",
+        source: "Personal Growth"
+    },
+    {
+        text: `"Strive not to be a success, but rather to be of value."`,
+        character: "Albert Einstein",
+        source: "Personal Growth"
+    },
+    {
+        text: `"The only limit to our realization of tomorrow will be our doubts of today."`,
+        character: "Franklin D. Roosevelt",
+        source: "Personal Growth"
+    },
+    {
+        text: `"Personal development is the belief that you are worth the effort, time, and energy needed to develop yourself."`,
+        character: "Denis Waitley",
+        source: "Personal Growth"
+    },
+
+    // Spirituality
+    {
+        text: `"You are not a drop in the ocean. You are the entire ocean in a drop."`,
+        character: "Rumi",
+        source: "Spirituality"
+    },
+    {
+        text: `"The privilege of a lifetime is to become who you truly are."`,
+        character: "Carl Jung",
+        source: "Spirituality"
+    },
+    {
+        text: `"The quieter you become, the more you can hear."`,
+        character: "Ram Dass",
+        source: "Spirituality"
+    },
+    {
+        text: `"Peace comes from within. Do not seek it without."`,
+        character: "Buddha",
+        source: "Spirituality"
+    },
+    {
+        text: `"We are not human beings having a spiritual experience. We are spiritual beings having a human experience."`,
+        character: "Pierre Teilhard de Chardin",
+        source: "Spirituality"
+    },
+    {
+        text: `"Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray."`,
+        character: "Rumi",
+        source: "Spirituality"
+    },
+    {
+        text: `"When you realize there is nothing lacking, the whole world belongs to you."`,
+        character: "Lao Tzu",
+        source: "Spirituality"
+    },
+    {
+        text: `"The soul always knows what to do to heal itself. The challenge is to silence the mind."`,
+        character: "Caroline Myss",
+        source: "Spirituality"
+    },
+    {
+        text: `"Your task is not to seek for love, but merely to seek and find all the barriers within yourself that you have built against it."`,
+        character: "Rumi",
+        source: "Spirituality"
+    },
+    {
+        text: `"The wound is the place where the Light enters you."`,
+        character: "Rumi",
+        source: "Spirituality"
+    },
+    {
+        text: `"Faith is taking the first step even when you don't see the whole staircase."`,
+        character: "Martin Luther King Jr.",
+        source: "Spirituality"
+    },
+    {
+        text: `"The universe is not outside of you. Look inside yourself; everything that you want, you already are."`,
+        character: "Rumi",
+        source: "Spirituality"
+    },
+    {
+        text: `"You are the sky. Everything else – it’s just the weather."`,
+        character: "Pema Chödrön",
+        source: "Spirituality"
+    },
+    {
+        text: `"Awakening is not changing who you are, but discarding who you are not."`,
+        character: "Deepak Chopra",
+        source: "Spirituality"
+    },
+    {
+        text: `"The spiritual journey is the unlearning of fear and the acceptance of love."`,
+        character: "Marianne Williamson",
+        source: "Spirituality"
+    },
+    {
+        text: `"The real voyage of discovery consists not in seeking new landscapes, but in having new eyes."`,
+        character: "Marcel Proust",
+        source: "Spirituality"
+    },
+    {
+        text: `"We are shaped by our thoughts; we become what we think."`,
+        character: "Buddha",
+        source: "Spirituality"
+    },
+    {
+        text: `"The greatest illusion in this world is the illusion of separation."`,
+        character: "Unknown",
+        source: "Spirituality"
+    },
+    {
+        text: `"Stillness is where creativity and solutions to problems are found."`,
+        character: "Eckhart Tolle",
+        source: "Spirituality"
+    },
+    {
+        text: `"You are never alone. You are eternally connected with everyone."`,
+        character: "Amit Ray",
+        source: "Spirituality"
+    }
+];
+
+let shuffledQuotes = [];
+let currentIndex = 0;
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function showQuoteView() {
+    const container = document.querySelector('.container');
+    container.innerHTML = `
+        <div id="quote-view">
+            <div class="quote-meta" id="quote-meta">
+                <div class="quote-text" id="quote-text"></div>
+                <div class="quote-character" id="quote-character"></div>
+                <div class="quote-source" id="quote-source"></div>
+            </div>
+            <button id="next-quote">Next Quote</button>
+        </div>
+    `;
+    showQuote(true);
+    document.getElementById('next-quote').addEventListener('click', () => showQuote(false));
+}
+
+function showQuote(isFirst = false) {
+    if (currentIndex >= shuffledQuotes.length) {
+        currentIndex = 0;
+        shuffledQuotes = shuffle([...quotes]);
+    }
+    const quote = shuffledQuotes[currentIndex];
+    const quoteMeta = document.getElementById('quote-meta');
+
+    if (!isFirst) {
+        quoteMeta.classList.remove('crumple-in');
+        quoteMeta.classList.add('crumple-out');
+        setTimeout(() => {
+            updateQuoteContent(quote);
+            quoteMeta.classList.remove('crumple-out');
+            quoteMeta.classList.add('crumple-in');
+        }, 500);
+    } else {
+        updateQuoteContent(quote);
+        quoteMeta.classList.add('crumple-in');
+    }
+    currentIndex++;
+}
+
+function updateQuoteContent(quote) {
+    document.getElementById('quote-text').textContent = quote.text;
+    document.getElementById('quote-character').textContent = `— ${quote.character}`;
+    document.getElementById('quote-source').textContent = quote.source;
+}
+
+document.getElementById('generate-button').addEventListener('click', () => {
+    shuffledQuotes = shuffle([...quotes]);
+    currentIndex = 0;
+    showQuoteView();
+});
+
+    </script>
+</body>
+</html>
